@@ -129,7 +129,7 @@ public class CartServiceImpl implements CartService {
     private Cart createEmptyCart(User user) {
         Cart cart = new Cart();
         cart.setUser(user);
-        return cartRepository.save(cart);
+        return cart;
     }
 
     private CartResponse mapToResponse(Cart cart) {
