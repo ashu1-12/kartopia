@@ -43,7 +43,7 @@ public class RegisterRequest {
         this.password = password;
     }
 
-    public String getMobile() {
+    public String getMobile(String number) {
         return mobile;
     }
 

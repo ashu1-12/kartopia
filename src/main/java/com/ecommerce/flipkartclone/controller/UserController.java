@@ -1,0 +1,45 @@
+package com.ecommerce.flipkartclone.controller;
+
+
+import com.ecommerce.flipkartclone.dto.UpdateUserRequest;
+import com.ecommerce.flipkartclone.dto.UserResponse;
+import com.ecommerce.flipkartclone.service.UserService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/users")
+public class UserController {
+
+    private final UserService userService;
+
+    public UserController(UserService userService){
+        this.userService = userService;
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponse> getUser(@PathVariable Long id){
+        return ResponseEntity.ok(userService.getUserById(id));
+    }
+    @GetMapping
+    public ResponseEntity<List<UserResponse>> getAllUsers(){
+        return ResponseEntity.ok(userService.getAllUsers());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponse> getUser(@PathVariable Long id, @Valid
+                                            @RequestBody UpdateUserRequest request){
+        return ResponseEntity.ok(userService.updateUser(id,request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id){
+        userService.deleteUser(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+    
+}
