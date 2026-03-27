@@ -4,6 +4,7 @@ import com.ecommerce.flipkartclone.dto.ProductRequest;
 import com.ecommerce.flipkartclone.dto.ProductResponse;
 import com.ecommerce.flipkartclone.service.ProductService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -35,13 +36,11 @@ public class ProductController {
 
     // List all (later add pagination & sorting)
     @GetMapping
-    public ResponseEntity< List<ProductResponse>> getAllProducts(
-            @RequestParam(required = false) String q
-    ) {
-        if (q != null && !q.isBlank()) {
-            return ResponseEntity.ok(productService.searchProducts(q));
-        }
-        return ResponseEntity.ok(productService.getAllProducts());
+    public ResponseEntity<Page<ProductResponse>> getAllProducts(
+            @RequestParam(defaultValue = "0")    int page,
+            @RequestParam(defaultValue = "10")   int size,
+            @RequestParam(defaultValue = "name") String sortBy) {
+        return ResponseEntity.ok(productService.getAllProducts(page, size, sortBy));
     }
 
     // Update

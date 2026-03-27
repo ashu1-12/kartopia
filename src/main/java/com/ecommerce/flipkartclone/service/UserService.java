@@ -9,9 +9,6 @@ import java.util.List;
 
 public interface UserService {
 
-    /*register user */
-    UserResponse registerUser(RegisterRequest request);
-
     /* get user using id */
     UserResponse getUserById(Long id);
 

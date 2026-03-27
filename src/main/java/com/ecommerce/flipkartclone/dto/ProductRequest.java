@@ -28,5 +28,7 @@ public class ProductRequest {
 
     private String imageUrl;
 
+    private Long categoryId;
+
     // getters and setters
 }

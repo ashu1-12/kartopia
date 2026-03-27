@@ -8,6 +8,9 @@ import com.ecommerce.flipkartclone.mapper.UserMapper;
 import com.ecommerce.flipkartclone.repository.UserRepository;
 import com.ecommerce.flipkartclone.service.UserService;
 import jakarta.transaction.Transactional;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,7 +27,7 @@ public class UserServiceImpl implements UserService {
     public UserServiceImpl(UserRepository userRepository){
         this.userRepository=userRepository;
     }
-    @Override
+
     @Transactional
     public UserResponse registerUser(RegisterRequest request) {
 

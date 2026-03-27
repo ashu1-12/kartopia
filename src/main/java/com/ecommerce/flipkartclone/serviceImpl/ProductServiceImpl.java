@@ -7,9 +7,14 @@ import com.ecommerce.flipkartclone.mapper.ProductMapper;
 import com.ecommerce.flipkartclone.repository.ProductRepository;
 import com.ecommerce.flipkartclone.service.ProductService;
 import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import static com.ecommerce.flipkartclone.mapper.ProductMapper.*;
 
@@ -39,27 +44,30 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<ProductResponse> getAllProducts() {
-        return productRepository.findAll()
-                .stream()
-                .map(ProductMapper::toResponse)
-                .toList();
+    public Page<ProductResponse> getAllProducts(int page, int size, String sortBy) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy).ascending());
+        return productRepository.findAll(pageable)
+                .map(ProductMapper::toResponse);
     }
 
     @Override
     public List<ProductResponse> searchProducts(String nameOrBrand) {
         if (nameOrBrand == null || nameOrBrand.isBlank()) {
-            return getAllProducts();
+            return productRepository.findAll()          // no pagination for search
+                    .stream()
+                    .map(ProductMapper::toResponse)
+                    .toList();
         }
+
         String term = nameOrBrand.trim();
-        List<Product> byName = productRepository.findByNameContainingIgnoreCase(term);
+
+        List<Product> byName  = productRepository.findByNameContainingIgnoreCase(term);
         List<Product> byBrand = productRepository.findByBrandContainingIgnoreCase(term);
 
-        return List.copyOf(
-                // combine both lists and map to DTO, simple approach for now
-                byName.stream().map(ProductMapper::toResponse).toList()
-        );
-        // You can later improve by merging name+brand results without duplicates.
+        return Stream.concat(byName.stream(), byBrand.stream())
+                .distinct()
+                .map(ProductMapper::toResponse)
+                .toList();
     }
 
     @Override

@@ -15,6 +15,8 @@ public class ProductResponse {
     private Integer stockQuantity;
     private Double rating;
     private String imageUrl;
+    private Long categoryId;
+    private String categoryName;
 
     // getters and setters
 }

@@ -10,7 +10,7 @@ public class UserMapper {
         User user = new User();
         user.setName(request.getName());
         user.setEmail(request.getEmail());
-        user.setMobile(request.getMobile("8769652367"));
+        user.setMobile(request.getMobile());
         user.setPassword(request.getPassword());
 
         return user;

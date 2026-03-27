@@ -38,6 +38,10 @@ public class Product {
     @Column(nullable = false)
     private LocalDateTime updatedAt = LocalDateTime.now();
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id")
+    private Category category;          // many products belong to one category
+
     @PreUpdate
     public void preUpdate() {
         this.updatedAt = LocalDateTime.now();
