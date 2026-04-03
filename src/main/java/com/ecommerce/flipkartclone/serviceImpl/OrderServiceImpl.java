@@ -9,12 +9,17 @@ import com.ecommerce.flipkartclone.repository.OrderRepository;
 import com.ecommerce.flipkartclone.repository.ProductRepository;
 import com.ecommerce.flipkartclone.repository.UserRepository;
 import com.ecommerce.flipkartclone.service.OrderService;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static com.ecommerce.flipkartclone.mapper.OrderMapper.mapToResponse;
 
@@ -25,6 +30,9 @@ public class OrderServiceImpl implements OrderService {
     private final CartRepository cartRepository;
     private final ProductRepository productRepository;
     private final OrderRepository orderRepository;
+
+    @Autowired
+    private KafkaTemplate<String, String> kafkaTemplate;
 
     public OrderServiceImpl(UserRepository userRepository,
                             CartRepository cartRepository,
@@ -52,6 +60,7 @@ public class OrderServiceImpl implements OrderService {
         Order order = new Order();
         order.setUser(user);
         order.setStatus(OrderStatus.CREATED);
+        order.setPaymentStatus(PaymentStatus.PENDING);
 
         List<OrderItem> orderItems = new ArrayList<>();
         BigDecimal total = BigDecimal.ZERO;
@@ -91,6 +100,15 @@ public class OrderServiceImpl implements OrderService {
         // clear cart
         cart.getItems().clear();
         cartRepository.save(cart);
+        // Replace kafkaTemplate.send line with:
+        Map<String, Object> event = Map.of("orderId", savedOrder.getId(), "userId", userId);
+        String payload = null;
+        try {
+            payload = new ObjectMapper().writeValueAsString(event);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+        kafkaTemplate.send("order-placed", payload);
         return mapToResponse(savedOrder);
     }
 
@@ -117,6 +135,12 @@ public class OrderServiceImpl implements OrderService {
         }
 
         return mapToResponse(order);
+    }
+
+    @Override
+    public void updateStatus(String razorpayOrderId, String status) {
+        // Find order by razorpayOrderId or linked field, set status
+        // orderRepository.save(order);
     }
 }
 

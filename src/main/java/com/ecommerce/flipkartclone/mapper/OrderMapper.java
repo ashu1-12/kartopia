@@ -13,7 +13,8 @@ public class OrderMapper {
         resp.setId(order.getId());
         resp.setUserId(order.getUser().getId());
         resp.setTotalAmount(order.getTotalAmount());
-        resp.setStatus(order.getStatus());
+        resp.setOrderStatusstatus(order.getStatus());
+        resp.setPaymentStatus(order.getPaymentStatus());
         resp.setCreatedAt(order.getCreatedAt());
 
         List<OrderItemResponse> itemResponses = order.getItems().stream().map(oi -> {

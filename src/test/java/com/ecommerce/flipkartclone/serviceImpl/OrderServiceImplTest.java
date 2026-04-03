@@ -6,6 +6,7 @@ import com.ecommerce.flipkartclone.repository.CartRepository;
 import com.ecommerce.flipkartclone.repository.OrderRepository;
 import com.ecommerce.flipkartclone.repository.ProductRepository;
 import com.ecommerce.flipkartclone.repository.UserRepository;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -55,7 +56,7 @@ public class OrderServiceImplTest {
     }
 
     @Test
-    void placeOrderFromCart_shouldCreateOrder_andClearCart() {
+    void placeOrderFromCart_shouldCreateOrder_andClearCart() throws JsonProcessingException {
         User user = buildUser();
         Product product = buildProduct();
 

@@ -11,4 +11,6 @@ public interface OrderService {
     List<OrderResponse> getOrdersForUser(Long userId);
 
     OrderResponse getOrderById(Long userId, Long orderId);
+
+    void updateStatus(String razorpayOrderId, String status) ;
 }

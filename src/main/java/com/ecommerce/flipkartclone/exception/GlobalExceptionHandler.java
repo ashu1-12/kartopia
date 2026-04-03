@@ -48,11 +48,14 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleGeneric(Exception ex,
                                                   HttpServletRequest request){
+        // TEMP — show real error for debugging
+        ex.printStackTrace();  // prints full stack trace in console
+
         ApiError error = new ApiError();
         error.setTimestamp(LocalDateTime.now());
         error.setStatus(HttpStatus.INTERNAL_SERVER_ERROR.value());
         error.setError("Internal Server Error");
-        error.setMessage("Something went wrong");
+        error.setMessage(ex.getMessage()); // ← changed from "Something went wrong"
         error.setPath(request.getRequestURI());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }

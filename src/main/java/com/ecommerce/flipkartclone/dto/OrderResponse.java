@@ -1,6 +1,7 @@
 package com.ecommerce.flipkartclone.dto;
 
 import com.ecommerce.flipkartclone.entity.OrderStatus;
+import com.ecommerce.flipkartclone.entity.PaymentStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -11,7 +12,8 @@ public class OrderResponse {
     private Long id;
     private Long userId;
     private BigDecimal totalAmount;
-    private OrderStatus status;
+    private OrderStatus orderStatusstatus;
+    private PaymentStatus paymentStatus;
     private LocalDateTime createdAt;
     private List<OrderItemResponse> items;
 
@@ -41,12 +43,20 @@ public class OrderResponse {
         this.totalAmount = totalAmount;
     }
 
-    public OrderStatus getStatus() {
-        return status;
+    public OrderStatus getOrderStatusstatus() {
+        return orderStatusstatus;
     }
 
-    public void setStatus(OrderStatus status) {
-        this.status = status;
+    public void setOrderStatusstatus(OrderStatus orderStatusstatus) {
+        this.orderStatusstatus = orderStatusstatus;
+    }
+
+    public PaymentStatus getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(PaymentStatus paymentStatus) {
+        this.paymentStatus = paymentStatus;
     }
 
     public LocalDateTime getCreatedAt() {
